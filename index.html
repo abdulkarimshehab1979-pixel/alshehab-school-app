@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b52">
+<title>النظام المدرسي الذكي</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="login" class="login-shell">
+  <section class="login-card">
+    <div class="brand-mark">م</div>
+    <h1>النظام المدرسي الذكي</h1>
+    <p>بوابة الإدارة المركزية للمدارس</p>
+    <form id="loginForm">
+      <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required></label>
+      <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary full" type="submit">تسجيل الدخول</button>
+    </form>
+    <div id="loginMsg" class="message"></div>
+  </section>
+</div>
+
+<div id="app" hidden>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark small">م</div><div><b>النظام المدرسي الذكي</b><small>الإدارة المركزية للمنطقة التعليمية</small></div></div>
+  <div class="user-tools"><span id="userEmail"></span><button id="logout" class="outline">تسجيل الخروج</button></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="side-caption">القائمة الرئيسية</div>
+  <button class="nav active" data-page="dashboard">▦　لوحة التحكم</button>
+  <button class="nav" data-page="schools">🏫　المدارس</button>
+  <button class="nav" data-page="classes">▤　الصفوف والشعب</button>
+  <button class="nav" data-page="staff">👥　الكادر المدرسي</button>
+  <button class="nav" data-page="notes">📝　الملاحظات</button>
+  <button class="nav" data-page="reports">▥　التقارير</button>
+</aside>
+<main>
+  <div id="pageHead" class="page-head"></div>
+  <div id="content"><div class="loading">جارٍ تحميل البيانات...</div></div>
+</main>
+</div>
+</div>
+<div id="modal" class="modal" hidden><section class="modal-card"><div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose" class="icon-btn">✕</button></div><form id="dataForm"></form></section></div>
+<div id="toast" class="toast"></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
